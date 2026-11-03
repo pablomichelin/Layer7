@@ -18,9 +18,9 @@
 ## Instalar (release mais recente)
 
 ```bash
-# No pfSense — único pacote público (`latest` = 1.9.161):
+# No pfSense — unico pacote publico (`latest` = 1.9.162):
 fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.161/install.sh \
+  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh \
   && sh /tmp/install.sh
 ```
 
@@ -32,7 +32,7 @@ Depois abrir **Services → Layer 7** na GUI do pfSense.
 
 ```bash
 fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.161/install.sh \
+  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh \
   && sh /tmp/install.sh
 ```
 
@@ -44,7 +44,7 @@ Ou usar **Services → Layer 7 → Definições → Verificar actualização** n
 
 ```bash
 fetch -o /tmp/uninstall.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.161/uninstall.sh \
+  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh \
   && sh /tmp/uninstall.sh
 ```
 

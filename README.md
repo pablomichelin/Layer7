@@ -5,9 +5,9 @@
 Public repository for **the current signed package and product documentation**.
 Source code and internal engineering docs are not published here.
 
-**Current public package (`latest`):** **`1.9.161`**
-SHA256: `68a3ddc8eee20a9206b56b4f42bb345aefd3c57cb95de87583a57fd872bd4235`
-Release: [v1.9.161](https://github.com/pablomichelin/Layer7/releases/tag/v1.9.161)
+**Current public package (`latest`):** **`1.9.162`**
+SHA256: `7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`
+Release: [v1.9.162](https://github.com/pablomichelin/Layer7/releases/tag/v1.9.162)
 
 This repository publishes **only the latest package**. Older package releases
 are not available for download.
@@ -32,13 +32,13 @@ Systemup for commercial licenses, trials, and enforce mode.
 
 ---
 
-## Quick install (`1.9.161`)
+## Quick install (`1.9.162`)
 
 On pfSense CE (SSH as **root**):
 
 ```bash
 fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.161/install.sh \
+  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh \
   && sh /tmp/install.sh
 ```
 

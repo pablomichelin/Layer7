@@ -149,9 +149,9 @@ layer7_deinstall_restore_secrets() {
 	if [ -f "${_l7_stage}/profiles-custom.json" ]; then
 		/bin/mv -f "${_l7_stage}/profiles-custom.json" \
 			"${_etc_l7}/profiles-custom.json" 2>/dev/null || true
-		chown www:wheel "${_etc_l7}/profiles-custom.json" \
-			2>/dev/null || true
-		chmod 0664 "${_etc_l7}/profiles-custom.json" 2>/dev/null || true
+		chown root:www "${_etc_l7}/profiles-custom.json" \
+		    2>/dev/null || true
+		chmod 0660 "${_etc_l7}/profiles-custom.json" 2>/dev/null || true
 	fi
 	return 0
 }

@@ -299,11 +299,11 @@ fi
 
 # --- Parar daemon se estiver a correr ---
 if pgrep -q layer7d 2>/dev/null; then
-    echo "[1/6] Parando daemon existente..."
+    echo "[2/7] Parando daemon existente..."
     service layer7d onestop 2>/dev/null || true
     sleep 1
 else
-    echo "[1/6] Nenhum daemon a correr."
+    echo "[2/7] Nenhum daemon a correr."
 fi
 
 verify_release_trust_chain
