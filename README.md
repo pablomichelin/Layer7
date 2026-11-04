@@ -34,13 +34,32 @@ Systemup for commercial licenses, trials, and enforce mode.
 
 ## Quick install (`1.9.162`)
 
-On pfSense CE (SSH as **root**):
+No pfSense: **Diagnostics → Command Prompt → Execute Shell Command**.
+Cole a linha inteira e clique em **Execute**. Também funciona via SSH como
+root. Não cole no campo PHP; não acrescente `\` ou quebras de linha.
 
-```bash
-fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh \
-  && sh /tmp/install.sh
+**Instalar / actualizar (install / upgrade):**
+
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
 ```
+
+**Reinstalar preservando configuração (reinstall):**
+
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162 --force' 2>&1
+```
+
+**Desinstalar completamente (uninstall):** apaga configuração, licença e
+dados locais Layer7, e limpa os overrides anti-DoH Layer7 do Unbound.
+Para preservar configuração/licença, veja o [guia PT](docs/commercial/LAYER7-INSTALL-GUIDE-PT.md).
+
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --clean-unbound --yes' 2>&1
+```
+
+The official installer verifies the release manifest, signature and checksum.
+See the [English guide](docs/commercial/LAYER7-INSTALL-GUIDE-EN.md) for details.
 
 Then open **Services → Layer 7** in the pfSense web UI.
 

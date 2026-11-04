@@ -4,10 +4,10 @@
 
 > Guia público do operador. Fiel ao estado publicado em GitHub Releases.  
 > **Pacote de referência (canal `latest`):** **`1.9.162`**
-> **SHA256:** `68a3ddc8eee20a9206b56b4f42bb345aefd3c57cb95de87583a57fd872bd4235`
+> **SHA256:** `7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`
 > **Release:** <https://github.com/pablomichelin/Layer7/releases/tag/v1.9.162>
 > **Latest:** <https://github.com/pablomichelin/Layer7/releases/latest>  
-> **Alinhamento dos downloads:** `2026-10-28`
+> **Alinhamento dos downloads:** `2026-11-03`
 
 Licenciamento comercial, activação e suporte de enforce: **contactar a Systemup**
 (não há detalhe de license server neste repositório público).
@@ -77,7 +77,7 @@ Cada release publica pelo menos:
 
 - Pacote: <https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg>
 - SHA256: <https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg.sha256>
-- **SHA256 esperado:** `68a3ddc8eee20a9206b56b4f42bb345aefd3c57cb95de87583a57fd872bd4235`
+- **SHA256 esperado:** `7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`
 
 > Caminho oficial: **`install.sh`** assinado (F1.2). O canal público
 > publica **apenas** esta release de pacote.
@@ -85,19 +85,15 @@ Cada release publica pelo menos:
 **Verificar integridade:**
 
 ```sh
-fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg
+fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg
 ```
 
 ```sh
-fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg.sha256 \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg.sha256 \
-  && sha256 -q /tmp/pfSense-pkg-layer7-1.9.162.pkg | tee /tmp/l7-actual.sha256 \
-  && cat /tmp/pfSense-pkg-layer7-1.9.162.pkg.sha256
+fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg.sha256 https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg.sha256 && sha256 -q /tmp/pfSense-pkg-layer7-1.9.162.pkg | tee /tmp/l7-actual.sha256 && cat /tmp/pfSense-pkg-layer7-1.9.162.pkg.sha256
 ```
 
 Os dois hashes devem coincidir com
-`68a3ddc8eee20a9206b56b4f42bb345aefd3c57cb95de87583a57fd872bd4235`.
+`7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`.
 
 **Nota ABI:** em alguns ambientes (ex. pfSense Plus / FreeBSD 16 vs builder 15)
 usa-se `IGNORE_OSVERSION=yes` e `pkg add -f`. Isto é aceite operacional; não
@@ -107,81 +103,60 @@ substitui validação no vosso ambiente.
 
 ## 4. Instalação / upgrade / reinstall / desinstalação / rollback
 
-Executar como **root** (SSH ou Diagnostics → Command Prompt). Em Command
-Prompt preferir o **comando único** (uma linha).
+No navegador, abra **Diagnostics → Command Prompt → Execute Shell Command**.
+Cole uma linha inteira, sem `\`, e clique em **Execute**. Não use o campo PHP.
+Os comandos também funcionam em SSH como root. Exporte a configuração Layer7
+antes da manutenção; o backup XML do pfSense não inclui todos os ficheiros Layer7.
 
 ### 4.1 Instalar (primeira vez) — `1.9.162`
 
 ```sh
-fetch -o /tmp/install.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && sh /tmp/install.sh
-```
-
-Alternativa manual:
-
-```sh
-fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg && IGNORE_OSVERSION=yes pkg add -f /tmp/pfSense-pkg-layer7-1.9.162.pkg && sysrc layer7d_enable=YES && service layer7d onestart && layer7d -V
-```
-
-Passo a passo:
-
-```sh
-fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg
-IGNORE_OSVERSION=yes pkg add -f /tmp/pfSense-pkg-layer7-1.9.162.pkg
-sysrc layer7d_enable=YES
-service layer7d onestart
-layer7d -V
-service layer7d onestatus
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
 ```
 
 ### 4.2 Actualizar para `1.9.162`
 
+Use o mesmo instalador oficial: valida manifesto, assinatura e checksum,
+e preserva configuração durante o upgrade.
+
 ```sh
-service layer7d onestop && fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg && IGNORE_OSVERSION=yes pkg add -f /tmp/pfSense-pkg-layer7-1.9.162.pkg && service layer7d onestart && layer7d -V
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
 ```
 
-Após upgrade, recompilar o ruleset PF uma vez:
+### 4.3 Reinstalar o pacote publicado
+
+Não faça `pkg delete` antes: a remoção sem preservação apaga configuração e
+licença. `--force` reinstala o artefacto oficial já publicado.
 
 ```sh
-/etc/rc.filter_configure_sync
-pfctl -sr | grep -i layer7
-```
-
-Políticas e configuração Layer7 são tipicamente preservadas no upgrade.
-Antes de upgrades de risco: **Export** da configuração Layer7 na GUI
-(Definições). O backup XML do pfSense **não** inclui por completo os
-ficheiros sob `/usr/local/etc/layer7/`.
-
-Alternativa GUI: **Services → Layer 7 → Definições → Verificar actualização**
-(consulta `releases/latest` deste repositório).
-
-### 4.3 Reinstalar a mesma versão
-
-```sh
-service layer7d onestop && pkg delete -y pfSense-pkg-layer7 && fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg && IGNORE_OSVERSION=yes pkg add -f /tmp/pfSense-pkg-layer7-1.9.162.pkg && sysrc layer7d_enable=YES && service layer7d onestart
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162 --force' 2>&1
 ```
 
 ### 4.4 Desinstalar
 
+Remoção completa: apaga configuração, licença e dados locais Layer7 e limpa
+os overrides anti-DoH Layer7 do Unbound. `--yes` dispensa confirmação interactiva.
+
 ```sh
-service layer7d onestop
-sysrc -x layer7d_enable
-pkg delete -y pfSense-pkg-layer7
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --clean-unbound --yes' 2>&1
 ```
+
+Para preservar configuração/licença, veja a alternativa no
+[Guia de Instalação](LAYER7-INSTALL-GUIDE-PT.md#desinstalar).
 
 ### 4.5 Rollback
 
 O canal público **não** disponibiliza pacotes anteriores. Reinstalar
-`1.9.162` (secção 4.1). Qualquer pin enforce antigo é arquivo interno
-Systemup — contactar suporte; **não** há URL público.
+`1.9.162` (secção 4.3) repõe o pacote actual. Um rollback de versão exige
+o artefacto anterior assinado em arquivo interno Systemup — contactar
+suporte; **não** há URL público.
 
 ---
 
 ## 5. Serviço e verificação mínima
 
 ```sh
-service layer7d onestatus
-layer7d -V
+/bin/sh -c 'pkg query "%n %v" pfSense-pkg-layer7; service layer7d onestatus' 2>&1
 ```
 
 GUI: **Services → Layer 7**. Em Definições: activar serviço, escolher

@@ -10,43 +10,70 @@
 ## Requirements
 
 - pfSense CE 2.7.x or 2.8.x
-- SSH access as **root**
+- Administrative access to **Diagnostics → Command Prompt**, or SSH as **root**
 - Network interfaces you want to monitor already configured
 
 ---
 
-## Install (latest release)
+## How to run on pfSense
 
-```bash
-# On pfSense — only the current public package (`latest` = 1.9.162):
-fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh \
-  && sh /tmp/install.sh
+Open **Diagnostics → Command Prompt**, paste **one complete line at a time**
+into **Execute Shell Command**, then click **Execute**. Do not use
+**Execute PHP Commands**. These commands also work over SSH as root.
+Copy only the contents of the code block, without the backticks.
+
+The examples use `/bin/sh -c` and `2>&1` to run the sequence and display
+errors. Do not add `\` or line breaks. If a download fails, `&&` prevents
+running an older script left in `/tmp`.
+
+## Install or upgrade — `1.9.162`
+
+The same command performs a first installation or upgrades an existing
+package, preserving configuration on upgrade. The official installer checks
+the manifest, signature and checksum before installing.
+
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
 ```
 
-Then open **Services → Layer 7** in the pfSense web UI.
+Then open **Services → Layer 7**. For upgrades, you can also use
+**Services → Layer 7 → Settings → Check for updates**.
 
----
+## Reinstall the published package — preserve configuration
 
-## Upgrade
+Uses the existing official release artifact without deleting the package
+first. Export the Layer7 configuration before maintenance.
 
-```bash
-fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh \
-  && sh /tmp/install.sh
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162 --force' 2>&1
 ```
-
-Or use **Services → Layer 7 → Settings → Check for updates** in the GUI.
-
----
 
 ## Uninstall
 
-```bash
-fetch -o /tmp/uninstall.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh \
-  && sh /tmp/uninstall.sh
+**Complete removal:** deletes Layer7 configuration, license and local data,
+and removes Layer7 anti-DoH overrides from Unbound. `--yes` confirms removal
+without an interactive prompt in the browser.
+
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --clean-unbound --yes' 2>&1
 ```
+
+To remove the package while keeping configuration and license for a later
+installation, use this alternative. The keep-config marker protects files
+during the installed package's `pkg delete` hook:
+
+```sh
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && touch /var/run/layer7-uninstall-keep-config && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --keep-config --clean-unbound --yes' 2>&1
+```
+
+## Check package version and service
+
+```sh
+/bin/sh -c 'pkg query "%n %v" pfSense-pkg-layer7; service layer7d onestatus' 2>&1
+```
+
+The package version should be `1.9.162`. If you see `FAIL-CLOSED` or another
+error, retain the output and contact support; do not bypass validation.
 
 ---
 
@@ -56,7 +83,7 @@ Each release publishes:
 
 - `pfSense-pkg-layer7-VERSION.pkg`
 - `pfSense-pkg-layer7-VERSION.pkg.sha256`
-- Signed release manifest (when enabled for that release)
+- Signed release manifest, signature and verification public key
 
 Download assets from:  
 [github.com/pablomichelin/Layer7/releases](https://github.com/pablomichelin/Layer7/releases)
