@@ -16,8 +16,12 @@ are not available for download.
 
 ## Documentation
 
+**Primeiro uso?** Siga o **[Tutorial visual: habilitar e fazer o primeiro bloqueio](docs/commercial/LAYER7-TUTORIAL-BLOQUEIO-PT.md)**.
+Telas preenchidas, exemplo por computador, teste de navegação e como desfazer.
+
 | Document | Description |
 |----------|-------------|
+| **[Tutorial de bloqueio com telas (PT)](docs/commercial/LAYER7-TUTORIAL-BLOQUEIO-PT.md)** | **Passo a passo para iniciantes** |
 | **[Manual do Produto (PT)](docs/commercial/LAYER7-MANUAL-PRODUTO-PT.md)** | **Start here** — hub + guia do operador |
 | [Evaluation Pack (EN)](docs/commercial/LAYER7-EVALUATION-PACK-EN.md) | Product evaluation |
 | [Evaluation Pack (PT)](docs/commercial/LAYER7-EVALUATION-PACK-PT.md) | Avaliação do produto |

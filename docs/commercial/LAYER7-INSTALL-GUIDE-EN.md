@@ -5,6 +5,8 @@
 > Customer-facing install guide. For licensing and activation, contact Systemup
 > directly — not covered in this public document.
 
+**After installation:** see the [illustrated first-block tutorial (Portuguese)](LAYER7-TUTORIAL-BLOQUEIO-PT.md), with screenshots for setup, licensing, a policy for one computer, testing and undoing the change.
+
 ---
 
 ## Requirements

@@ -5,6 +5,8 @@
 > Guia de instalação para clientes. Licenciamento e activação: contactar a
 > Systemup directamente — não está neste documento público.
 
+**Depois de instalar:** siga o [Tutorial visual do primeiro bloqueio](LAYER7-TUTORIAL-BLOQUEIO-PT.md), com telas, licença, interfaces, política por computador e teste do resultado.
+
 ---
 
 ## Requisitos

@@ -19,6 +19,7 @@ Licenciamento comercial, activação e suporte de enforce: **contactar a Systemu
 | Documento | Papel |
 |-----------|--------|
 | **Este ficheiro** | Hub + guia operador (instalação, modos, GUI, limites, suporte) |
+| **[Tutorial visual de bloqueio](LAYER7-TUTORIAL-BLOQUEIO-PT.md)** | **Primeiro uso: telas preenchidas, licença, ativação, regras, teste e como desfazer** |
 | [Guia de Instalação](LAYER7-INSTALL-GUIDE-PT.md) | Atalho de install/upgrade/uninstall |
 | [Visão Geral](LAYER7-PRODUCT-OVERVIEW-PT.md) | Funcionalidades e casos de uso |
 | [Pacote de Avaliação](LAYER7-EVALUATION-PACK-PT.md) | Avaliação comercial |
