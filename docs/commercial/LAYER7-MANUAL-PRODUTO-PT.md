@@ -3,11 +3,11 @@
 **Systemup Solução em Tecnologia** · [www.systemup.inf.br](https://www.systemup.inf.br)
 
 > Guia público do operador. Fiel ao estado publicado em GitHub Releases.  
-> **Pacote de referência (canal `latest`):** **`1.9.162`**
-> **SHA256:** `7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`
-> **Release:** <https://github.com/pablomichelin/Layer7/releases/tag/v1.9.162>
+> **Pacote de referência (canal `latest`):** **`1.9.254_35`**
+> **SHA256:** `71c36667e4d4b5e97a026e998744ed8b234c249754ee217fc3e5aedaad585e95`
+> **Release:** <https://github.com/pablomichelin/Layer7/releases/tag/v1.9.254_35>
 > **Latest:** <https://github.com/pablomichelin/Layer7/releases/latest>  
-> **Alinhamento dos downloads:** `2026-11-03`
+> **Alinhamento dos downloads:** `2026-12-27`
 
 Licenciamento comercial, activação e suporte de enforce: **contactar a Systemup**
 (não há detalhe de license server neste repositório público).
@@ -25,7 +25,7 @@ Licenciamento comercial, activação e suporte de enforce: **contactar a Systemu
 | [Pacote de Avaliação](LAYER7-EVALUATION-PACK-PT.md) | Avaliação comercial |
 | [GitHub Releases](https://github.com/pablomichelin/Layer7/releases) | `.pkg` + `.sha256` oficiais |
 
-**Regra:** os comandos abaixo correspondem à release **`1.9.162`**. Em cada
+**Regra:** os comandos abaixo correspondem à release **`1.9.254_35`**. Em cada
 nova release, actualizar este manual no mesmo bloco da publicação.
 
 ---
@@ -34,7 +34,7 @@ nova release, actualizar este manual no mesmo bloco da publicação.
 
 | Canal | Versão | Papel |
 |-------|--------|--------|
-| **`latest` / updater GUI** | **`1.9.162`** | Único pacote público para download |
+| **`latest` / updater GUI** | **`1.9.254_35`** | Único pacote público para download |
 | **Produção enforce (pin de política)** | **`1.9.8`** | Referência estável até GO — **não** está no canal público |
 
 **MITM (inspecção TLS):**
@@ -74,11 +74,11 @@ Cada release publica pelo menos:
 - `pfSense-pkg-layer7-<versão>.pkg`
 - `pfSense-pkg-layer7-<versão>.pkg.sha256`
 
-**Canal público `1.9.162`:**
+**Canal público `1.9.254_35`:**
 
-- Pacote: <https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg>
-- SHA256: <https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg.sha256>
-- **SHA256 esperado:** `7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`
+- Pacote: <https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/pfSense-pkg-layer7-1.9.254_35.pkg>
+- SHA256: <https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/pfSense-pkg-layer7-1.9.254_35.pkg.sha256>
+- **SHA256 esperado:** `71c36667e4d4b5e97a026e998744ed8b234c249754ee217fc3e5aedaad585e95`
 
 > Caminho oficial: **`install.sh`** assinado (F1.2). O canal público
 > publica **apenas** esta release de pacote.
@@ -86,15 +86,15 @@ Cada release publica pelo menos:
 **Verificar integridade:**
 
 ```sh
-fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg
+fetch -o /tmp/pfSense-pkg-layer7-1.9.254_35.pkg https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/pfSense-pkg-layer7-1.9.254_35.pkg
 ```
 
 ```sh
-fetch -o /tmp/pfSense-pkg-layer7-1.9.162.pkg.sha256 https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/pfSense-pkg-layer7-1.9.162.pkg.sha256 && sha256 -q /tmp/pfSense-pkg-layer7-1.9.162.pkg | tee /tmp/l7-actual.sha256 && cat /tmp/pfSense-pkg-layer7-1.9.162.pkg.sha256
+fetch -o /tmp/pfSense-pkg-layer7-1.9.254_35.pkg.sha256 https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/pfSense-pkg-layer7-1.9.254_35.pkg.sha256 && sha256 -q /tmp/pfSense-pkg-layer7-1.9.254_35.pkg | tee /tmp/l7-actual.sha256 && cat /tmp/pfSense-pkg-layer7-1.9.254_35.pkg.sha256
 ```
 
 Os dois hashes devem coincidir com
-`7ede7121be5a4da3fe0cf677546c8c48471b0ad9338b31dedaa683db0eba5eb2`.
+`71c36667e4d4b5e97a026e998744ed8b234c249754ee217fc3e5aedaad585e95`.
 
 **Nota ABI:** em alguns ambientes (ex. pfSense Plus / FreeBSD 16 vs builder 15)
 usa-se `IGNORE_OSVERSION=yes` e `pkg add -f`. Isto é aceite operacional; não
@@ -109,19 +109,19 @@ Cole uma linha inteira, sem `\`, e clique em **Execute**. Não use o campo PHP.
 Os comandos também funcionam em SSH como root. Exporte a configuração Layer7
 antes da manutenção; o backup XML do pfSense não inclui todos os ficheiros Layer7.
 
-### 4.1 Instalar (primeira vez) — `1.9.162`
+### 4.1 Instalar (primeira vez) — `1.9.254_35`
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/install.sh && /bin/sh /tmp/layer7-install-1.9.254_35.sh --version 1.9.254_35' 2>&1
 ```
 
-### 4.2 Actualizar para `1.9.162`
+### 4.2 Actualizar para `1.9.254_35`
 
 Use o mesmo instalador oficial: valida manifesto, assinatura e checksum,
 e preserva configuração durante o upgrade.
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/install.sh && /bin/sh /tmp/layer7-install-1.9.254_35.sh --version 1.9.254_35' 2>&1
 ```
 
 ### 4.3 Reinstalar o pacote publicado
@@ -130,7 +130,7 @@ Não faça `pkg delete` antes: a remoção sem preservação apaga configuraçã
 licença. `--force` reinstala o artefacto oficial já publicado.
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162 --force' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/install.sh && /bin/sh /tmp/layer7-install-1.9.254_35.sh --version 1.9.254_35 --force' 2>&1
 ```
 
 ### 4.4 Desinstalar
@@ -139,7 +139,7 @@ Remoção completa: apaga configuração, licença e dados locais Layer7 e limpa
 os overrides anti-DoH Layer7 do Unbound. `--yes` dispensa confirmação interactiva.
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --clean-unbound --yes' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.254_35.sh --clean-unbound --yes' 2>&1
 ```
 
 Para preservar configuração/licença, veja a alternativa no
@@ -148,7 +148,7 @@ Para preservar configuração/licença, veja a alternativa no
 ### 4.5 Rollback
 
 O canal público **não** disponibiliza pacotes anteriores. Reinstalar
-`1.9.162` (secção 4.3) repõe o pacote actual. Um rollback de versão exige
+`1.9.254_35` (secção 4.3) repõe o pacote actual. Um rollback de versão exige
 o artefacto anterior assinado em arquivo interno Systemup — contactar
 suporte; **não** há URL público.
 

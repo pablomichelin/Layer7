@@ -28,14 +28,14 @@ Os exemplos usam `/bin/sh -c` e `2>&1` para executar a sequência e mostrar
 os erros. Não acrescente `\` nem quebras de linha. Se o download falhar,
 `&&` impede executar um script antigo que já esteja em `/tmp`.
 
-## Instalar ou actualizar — `1.9.162`
+## Instalar ou actualizar — `1.9.254_35`
 
 O mesmo comando instala pela primeira vez ou actualiza o pacote existente,
 preservando a configuração no upgrade. O instalador oficial valida
 manifesto, assinatura e checksum antes de instalar.
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/install.sh && /bin/sh /tmp/layer7-install-1.9.254_35.sh --version 1.9.254_35' 2>&1
 ```
 
 Depois abra **Services → Layer 7**. Alternativa para actualizar:
@@ -47,7 +47,7 @@ Reutiliza o artefacto oficial já publicado; não remove o pacote antes.
 Exporte a configuração Layer7 antes de uma operação de manutenção.
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/install.sh && /bin/sh /tmp/layer7-install-1.9.162.sh --version 1.9.162 --force' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-install-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/install.sh && /bin/sh /tmp/layer7-install-1.9.254_35.sh --version 1.9.254_35 --force' 2>&1
 ```
 
 ## Desinstalar
@@ -57,7 +57,7 @@ remove também os overrides anti-DoH Layer7 do Unbound. `--yes` confirma a
 remoção sem uma pergunta interactiva no navegador.
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --clean-unbound --yes' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/uninstall.sh && /bin/sh /tmp/layer7-uninstall-1.9.254_35.sh --clean-unbound --yes' 2>&1
 ```
 
 Para remover preservando configuração e licença para instalar novamente,
@@ -65,7 +65,7 @@ use esta alternativa. O marcador keep-config protege os ficheiros durante
 o hook de `pkg delete` do pacote instalado:
 
 ```sh
-/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.162.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.162/uninstall.sh && touch /var/run/layer7-uninstall-keep-config && /bin/sh /tmp/layer7-uninstall-1.9.162.sh --keep-config --clean-unbound --yes' 2>&1
+/bin/sh -c 'fetch -T 60 -o /tmp/layer7-uninstall-1.9.254_35.sh https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/uninstall.sh && touch /var/run/layer7-uninstall-keep-config && /bin/sh /tmp/layer7-uninstall-1.9.254_35.sh --keep-config --clean-unbound --yes' 2>&1
 ```
 
 ## Conferir versão e serviço
@@ -74,7 +74,7 @@ o hook de `pkg delete` do pacote instalado:
 /bin/sh -c 'pkg query "%n %v" pfSense-pkg-layer7; service layer7d onestatus' 2>&1
 ```
 
-A versão do pacote deve ser `1.9.162`. Se aparecer `FAIL-CLOSED` ou outro
+A versão do pacote deve ser `1.9.254_35`. Se aparecer `FAIL-CLOSED` ou outro
 erro, guarde a saída e contacte o suporte; não ignore validações.
 
 ---
