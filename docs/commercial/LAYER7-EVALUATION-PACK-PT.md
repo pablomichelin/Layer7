@@ -125,9 +125,9 @@ A instalação usa `.pkg` assinado das GitHub Releases e script de uma linha.
 Passos completos: [Guia de Instalação](LAYER7-INSTALL-GUIDE-PT.md).
 
 ```bash
-# No pfSense (SSH root) — unico pacote publico (`1.9.254_35`):
+# No pfSense (SSH root) — unico pacote publico (`1.9.254_96`):
 fetch -o /tmp/install.sh \
-  https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_35/install.sh \
+  https://github.com/pablomichelin/Layer7/releases/download/v1.9.254_96/install.sh \
   && sh /tmp/install.sh
 ```
 

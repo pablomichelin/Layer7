@@ -68,6 +68,9 @@ PKG_NAME=""
 PKG_HASH=""
 PKG_SHA_FILE=""
 PKG_SHA_FILE_HASH=""
+INSTALL_NAME=""
+UNINSTALL_NAME=""
+PUBKEY_NAME=""
 ASSET_COUNT=0
 
 ASSET_LINES_FILE="$(mktemp "${TMPDIR:-/tmp}/layer7-release-assets.XXXXXX.txt")"
@@ -118,6 +121,10 @@ while IFS= read -r line; do
       PKG_SHA_FILE="$name"
       PKG_SHA_FILE_HASH="$sha"
       ;;
+    installer) INSTALL_NAME="$name" ;;
+    uninstaller) UNINSTALL_NAME="$name" ;;
+    release-public-key) PUBKEY_NAME="$name" ;;
+    *) die "papel de asset inesperado: $role" ;;
   esac
 
   ASSET_COUNT=$((ASSET_COUNT + 1))
@@ -125,7 +132,32 @@ done < "$ASSET_LINES_FILE"
 
 rm -f "$ASSET_LINES_FILE"
 
-[ "$ASSET_COUNT" -gt 0 ] || die "manifesto sem assets"
+EXPECTED_PKG="pfSense-pkg-layer7-$RELEASE_VERSION.pkg"
+[ "$PKG_NAME" = "$EXPECTED_PKG" ] || die "asset package inesperado"
+[ "$PKG_SHA_FILE" = "$EXPECTED_PKG.sha256" ] || die "asset package-checksum inesperado"
+[ "$INSTALL_NAME" = install.sh ] || die "asset installer inesperado"
+[ "$UNINSTALL_NAME" = uninstall.sh ] || die "asset uninstaller inesperado"
+if [ "$SKIP_SIGNATURE" = 1 ]; then
+  [ "$ASSET_COUNT" -eq 4 ] || die "manifesto pre-assinatura exige quatro assets exatos"
+  [ "$(find "$STAGE_DIR" -mindepth 1 -maxdepth 1 -print | wc -l | tr -d ' ')" -eq 5 ] \
+    || die "stage pre-assinatura exige cinco entradas, sem extras"
+  for required in "$EXPECTED_PKG" "$EXPECTED_PKG.sha256" install.sh uninstall.sh \
+    "$(manifest_name)"; do
+    [ -f "$STAGE_DIR/$required" ] && [ ! -L "$STAGE_DIR/$required" ] \
+      || die "asset obrigatório ausente ou symlink: $required"
+  done
+else
+  [ "$PUBKEY_NAME" = "$(public_key_asset_name)" ] \
+    || die "asset release-public-key inesperado"
+  [ "$ASSET_COUNT" -eq 5 ] || die "manifesto assinado exige cinco assets exatos"
+  [ "$(find "$STAGE_DIR" -mindepth 1 -maxdepth 1 -print | wc -l | tr -d ' ')" -eq 7 ] \
+    || die "stage assinado exige sete entradas, sem extras"
+  for required in "$EXPECTED_PKG" "$EXPECTED_PKG.sha256" install.sh uninstall.sh \
+    "$(manifest_name)" "$(signature_name)" "$(public_key_asset_name)"; do
+    [ -f "$STAGE_DIR/$required" ] && [ ! -L "$STAGE_DIR/$required" ] \
+      || die "asset obrigatório ausente ou symlink: $required"
+  done
+fi
 
 if [ -n "$PKG_NAME" ] && [ -n "$PKG_SHA_FILE" ]; then
   expected_pkg_sha_line="$(printf '%s  %s' "$PKG_HASH" "$PKG_NAME")"

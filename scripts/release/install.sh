@@ -297,17 +297,24 @@ if [ -n "$INSTALLED_VER" ] && [ "$FORCE" -eq 0 ]; then
     echo ""
 fi
 
+# A validação da release vem antes de qualquer interrupção do serviço.
+# Falha de rede/assinatura deixa a versão instalada a funcionar.
+verify_release_trust_chain
+echo "  Baixado: $(ls -lh /tmp/${PKG_NAME} | awk '{print $5}')"
+
 # --- Parar daemon se estiver a correr ---
 if pgrep -q layer7d 2>/dev/null; then
     echo "[2/7] Parando daemon existente..."
-    service layer7d onestop 2>/dev/null || true
+    if ! service layer7d onestop; then
+        fail_closed "nao foi possivel parar layer7d; pacote nao foi instalado"
+    fi
     sleep 1
+    if pgrep -q layer7d 2>/dev/null; then
+        fail_closed "layer7d continua em execucao; pacote nao foi instalado"
+    fi
 else
     echo "[2/7] Nenhum daemon a correr."
 fi
-
-verify_release_trust_chain
-echo "  Baixado: $(ls -lh /tmp/${PKG_NAME} | awk '{print $5}')"
 
 # --- Instalar ---
 echo "[3/7] Instalando pacote..."
@@ -328,9 +335,21 @@ if [ -x "$HELPER" ]; then
 else
     degraded "helper PF nao encontrado; validar tabelas PF no appliance"
 fi
-if [ -f /tmp/rules.debug ]; then
-    if ! /sbin/pfctl -f /tmp/rules.debug 2>/dev/null; then
-        degraded "reload de rules.debug falhou; validar filtro activo manualmente"
+# B-06: nao passar o pathname a pfctl. Abrir, validar dono/modo e
+# entregar o mesmo conteudo por stdin, como layer7_pf_load_trusted_rules_debug.
+if [ -e /tmp/rules.debug ]; then
+    if [ -L /tmp/rules.debug ]; then
+        degraded "rules.debug e symlink; reload recusado"
+    else
+        _rd_uid=$(stat -f %u /tmp/rules.debug 2>/dev/null || echo "")
+        _rd_mode=$(stat -f %Lp /tmp/rules.debug 2>/dev/null || echo "")
+        if [ "$_rd_uid" != "0" ]; then
+            degraded "rules.debug nao pertence a root; reload recusado"
+        elif [ -n "$_rd_mode" ] && [ $((_rd_mode & 022)) -ne 0 ]; then
+            degraded "rules.debug gravavel por grupo/outros; reload recusado"
+        elif ! /sbin/pfctl -f - < /tmp/rules.debug >/dev/null 2>&1; then
+            degraded "reload de rules.debug falhou; validar filtro activo manualmente"
+        fi
     fi
 fi
 for _table in layer7_block layer7_block_dst layer7_tagged layer7_bld_0; do
@@ -361,6 +380,12 @@ sleep 2
 # --- Verificação final ---
 VER_CHECK=$(layer7d -V 2>/dev/null || echo "?")
 PID_CHECK=$(pgrep layer7d 2>/dev/null || echo "")
+if [ "$VER_CHECK" != "$VERSION" ]; then
+    fail_closed "pacote instalado, mas layer7d reporta versao ${VER_CHECK} em vez de ${VERSION}"
+fi
+if [ -z "$PID_CHECK" ]; then
+    fail_closed "pacote instalado, mas layer7d nao iniciou; verificar /var/log/system.log"
+fi
 
 echo ""
 echo "╔══════════════════════════════════════════╗"
@@ -369,13 +394,8 @@ echo "║     Systemup — www.systemup.inf.br        ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 echo "  Versão:    ${VER_CHECK}"
-if [ -n "$PID_CHECK" ]; then
-    echo "  PID:       ${PID_CHECK}"
-    echo "  Estado:    A correr"
-else
-    echo "  Estado:    Parado (verifique /var/log/system.log)"
-    degraded "servico nao subiu apos a instalacao; verificar /var/log/system.log"
-fi
+echo "  PID:       ${PID_CHECK}"
+echo "  Estado:    A correr"
 echo "  Config:    /usr/local/etc/layer7.json"
 echo "  Modo:      MONITOR (seguro — não bloqueia nada)"
 echo ""
